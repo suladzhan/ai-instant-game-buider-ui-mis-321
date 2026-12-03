@@ -39,40 +39,79 @@ export function MotionScene({ name, alt, eager = false }: { name: string; alt: s
     return () => observer.disconnect()
   }, [])
 
+  const revision = ['portal', 'cloudroot-peak', 'dune-dash', 'emberline-run', 'pulse-range'].includes(source) ? '?v=2' : ''
+  const poster = `${base}art/${name}.png${revision}`
   return <div className="motion-scene" ref={container}>
-    <img src={`${base}art/${name}.png`} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className="scene" />
+    <img src={poster} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className="scene" />
     {enabled && visible && <video key={source} aria-hidden="true" tabIndex={-1}
-      src={`${base}media/${source}.mp4`}
-      poster={`${base}art/${name}.png`} muted loop playsInline autoPlay preload="none" />}
+      src={`${base}media/${source}.mp4${revision}`}
+      poster={poster} muted loop playsInline autoPlay preload="none" />}
   </div>
 }
 
+const musicPreference = 'gamebrew-music'
+
 export function MusicToggle() {
   const audio = useRef<HTMLAudioElement>(null)
-  const [playing, setPlaying] = useState(false)
+  const [enabled, setEnabled] = useState(() => {
+    try {
+      return localStorage.getItem(musicPreference) !== 'off'
+    } catch {
+      return true
+    }
+  })
   const [unavailable, setUnavailable] = useState(false)
 
-  async function toggle() {
+  useEffect(() => {
     const track = audio.current
     if (!track) return
-    if (!track.paused) {
+    if (!enabled) {
       track.pause()
       return
     }
+
+    let active = true
     track.volume = .31
-    setUnavailable(false)
-    try {
-      await track.play()
-    } catch {
-      setUnavailable(true)
+    function unsubscribe() {
+      document.removeEventListener('click', retry, true)
+      document.removeEventListener('keydown', retry, true)
     }
+    function retry(event: Event) {
+      if (event.target instanceof Element && event.target.closest('.music-toggle')) return
+      play()
+    }
+    function play() {
+      track!.play().then(() => {
+        if (active) unsubscribe()
+      }).catch((error: DOMException) => {
+        if (!active || error.name === 'NotAllowedError' || error.name === 'AbortError') return
+        unsubscribe()
+        setUnavailable(true)
+      })
+    }
+    document.addEventListener('click', retry, true)
+    document.addEventListener('keydown', retry, true)
+    play()
+    return () => {
+      active = false
+      unsubscribe()
+    }
+  }, [enabled])
+
+  function toggle() {
+    const next = !enabled
+    setUnavailable(false)
+    setEnabled(next)
+    try {
+      localStorage.setItem(musicPreference, next ? 'on' : 'off')
+    } catch { /* The choice still applies for this visit. */ }
   }
 
   return <div className="music-control">
-    <audio ref={audio} src={`${base}media/moonlit-workbench.mp3?v=3`} preload="none" loop
-      onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-      onError={() => { setPlaying(false); setUnavailable(true) }} />
-    <button type="button" className="music-toggle" onClick={toggle} aria-pressed={playing} title="Moonlit Workbench">
+    <audio ref={audio} src={`${base}media/evening-improvisation.mp3`} preload="none" loop
+      onError={() => setUnavailable(true)} />
+    <button type="button" className="music-toggle" onClick={toggle} aria-pressed={enabled}
+      title="Evening Improvisation (with Ethera) · Spheriá">
       <span aria-hidden="true">♪</span> Music
     </button>
     {unavailable && <span className="sr-only" role="status">Music is unavailable.</span>}

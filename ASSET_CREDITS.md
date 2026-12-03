@@ -9,7 +9,7 @@
 | 2D motion | Original frame-by-frame compositions with selected sprites from the supplied [Kenney Pixel Platformer](https://kenney.nl/assets/pixel-platformer) CC0 pack | Character frames and props in forest and runner previews. Puzzle, arcade and quiz motion were drawn for this project. |
 | 3D character and props | [Kenney Starter Kit 3D Platformer models](https://github.com/KenneyNL/Starter-Kit-3D-Platformer/tree/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/models), CC0 | Rigged character with idle, walk and jump clips, coin, platform, flag, brick and their shared color texture. |
 | 3D scenes | Custom low-poly environments and gameplay rendered with [Three.js](https://threejs.org/) | Dune Dash, Cloudroot Peak, The Lantern Below and Pulse Range. |
-| Moonlit Workbench | Original percussion-free 8-bit lo-fi track | Optional site soundtrack. |
+| Evening Improvisation (with Ethera) | [Spheriá](https://soundcloud.com/spheriamusic) with [Ethera](https://soundcloud.com/etheramusic), from [Chosic](https://www.chosic.com/free-music/all/), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Site soundtrack, supplied MP3 used in its original form. |
 
 The other local Kenney ZIPs were inspected for compatibility. Only the assets used by the site ship with the build.
 

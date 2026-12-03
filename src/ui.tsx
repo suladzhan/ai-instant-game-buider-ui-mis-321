@@ -56,7 +56,7 @@ export function Layout() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <Brand />
-        <p>MIS321 interface prototype</p>
+        <p>MIS321 interface prototype · <a href={`${import.meta.env.BASE_URL}licenses/music.txt`}>Music credit</a></p>
         <Link to="/explore">Game Gallery</Link>
       </div>
       <section className="container team-credits" aria-labelledby="team-title">
