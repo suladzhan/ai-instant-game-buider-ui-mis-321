@@ -50,7 +50,7 @@ The four screens are Home, Registration, Game Gallery and Published Game Details
 | L-12 / L-19–21 | UI lecture slides 12, 19–21 | Apply all ten heuristics to status, terminology, control, consistency, prevention, recognition, flexibility, simplicity, recovery and help | All screens | Live result count, labels, history, reset, built-in controls, compact cards, inline validation and contextual help | Verified for listed flows |
 | L-13 | UI lecture slide 13 | Contrast, legible fonts, keyboard, zoom, touch, predictable copy and non-color cues | All screens | Keyboard and browser checks. Audio and time-limited input absent. Assistive technology needs separate evaluation | Verified for tested layout, keyboard and focus; assistive-technology audit pending |
 | L-14–16 / 18 | UI lecture slides 14–16, 18 | Use natural language, form-fill and menus. Minimize actions, give timely feedback, protect trust | All screens | Prompt and examples, registration form and specific feedback, gallery feedback, no fake wait or state | Verified for prompt, form and gallery feedback |
-| UI-02 | Brief §§3, 11 and goal.txt | Asset credits, build, run guide, publication on GitHub Pages | Repository | Check asset notices, local build and hosted routes | Build and credits verified; hosted check pending |
+| UI-02 | Brief §§3, 11 and goal.txt | Asset credits, build, run guide, publication on GitHub Pages | Repository | Check asset notices, local build and hosted routes | Verified |
 
 ## Conflicts, assumptions and gaps
 
@@ -70,3 +70,5 @@ The four screens are Home, Registration, Game Gallery and Published Game Details
 - **Details.** Edge verified record-specific titles, return to the filtered gallery, invalid IDs and the remix context. Visual review confirmed attribution, concept artwork labeling and related-game cards.
 - **Cross-screen.** Edge rendered the four main routes at 1440, 1024, 768, 375 and 360 px without horizontal overflow, failed asset requests or uncaught errors. Desktop and mobile screenshots were reviewed. Screen-reader testing, real-user testing, formal WCAG conformance and performance measurement on 4G remain unverified.
 - **Build.** Five Node tests passed. TypeScript and the Vite production build passed. Vite emitted two bundler warnings about React Router's module directives. The served build passed browser checks. The project has no separate lint command.
+- **Contrast.** Sampled text, primary button, focus and error pairs measured 8.99:1 or more. The default input boundary measured 4.12:1 against its field background.
+- **Publication.** GitHub Pages built from the root of `gh-pages` with HTTPS enforced. The full Edge browser suite passed again on the [published site](https://suladzhan.github.io/ai-instant-game-buider-ui-mis-321/), including direct detail links and assets under the project URL. [GitHub deployment run](https://github.com/suladzhan/ai-instant-game-buider-ui-mis-321/actions/runs/47014147656).
