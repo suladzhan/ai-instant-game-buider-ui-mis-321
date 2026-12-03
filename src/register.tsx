@@ -99,7 +99,6 @@ export function Register() {
       <aside className="register-art">
         <Scene name={remix?.id ?? 'portal'} alt="" eager />
         <div className="register-art-copy">
-          <p className="eyebrow"><span aria-hidden="true" /> {remix ? 'Selected game' : 'Creator setup'}</p>
           <h2>{remix ? remix.title : 'Make it yours.'}</h2>
           <p>{remix ? `Original game by ${remix.creator}. The full service requires a Creator account to start a remix.` : 'A Creator account is required to keep projects and publish them in the full service.'}</p>
           <Link to={remix ? `/games/${remix.id}` : '/explore'} state={{ gallerySearch }}>{remix ? 'Back to game' : 'Browse the game gallery'}</Link>

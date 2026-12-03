@@ -1,17 +1,30 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { publicGames } from './catalog.ts'
+import { getGame } from './catalog.ts'
 import { maxIdea, readDraft, validateIdea, writeDraft } from './forms.ts'
-import { art, GameGrid, PageTitle, Scene } from './ui.tsx'
+import { art, GameGrid, PageTitle } from './ui.tsx'
+import { MotionScene, MotionToggle } from './preview.tsx'
 
 const example = 'A forest platformer where a tiny explorer collects sun coins to open a moss-covered portal.'
+const previews = [
+  { id: 'mosslight-ruins', title: 'Mosslight Ruins', format: '2D', alt: 'Pixel explorer jumps toward a moonlit portal' },
+  { id: 'dune-dash', title: 'Dune Dash', format: '3D', alt: 'A low-poly explorer crosses an obstacle course between sandstone cliffs' },
+  { id: 'cloudroot-peak', title: 'Cloudroot Peak', format: '3D', alt: 'An explorer jumps across floating islands above the clouds' },
+] as const
+const featured = ['mosslight-ruins', 'cloudroot-peak', 'relay-overdrive'].flatMap(id => {
+  const game = getGame(id)
+  return game ? [game] : []
+})
+
 const steps = [
-  { icon: 'gem', title: 'Describe', text: 'Start with a game idea, a setting, or a mechanic you want to try.' },
+  { icon: 'potion', title: 'Describe', text: 'Start with a game idea, a setting, or a mechanic you want to try.' },
   { icon: 'coin', title: 'Generate & customize', text: 'The planned builder assembles a first version you can refine with plain-language edits.' },
   { icon: 'flag', title: 'Publish & share', text: 'Give your game its own link to share with friends in the full service.' },
 ]
 
 export function Home() {
+  const [active, setActive] = useState<number>(0)
+  const current = previews[active]
   const [idea, setIdea] = useState(() => readDraft('game-idea'))
   const [error, setError] = useState('')
   const [status, setStatus] = useState('')
@@ -45,9 +58,8 @@ export function Home() {
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-content">
-          <p className="eyebrow"><span aria-hidden="true" /> A no-code game builder</p>
           <h1>Your idea.<br /><em>Your game.</em></h1>
-          <p className="hero-copy">Describe a game in your own words. Explore how AI could turn it into a game you can customize and share.</p>
+          <p className="hero-copy">Sketch a game in plain language, then explore 2D and 3D ideas from the gallery.</p>
           <form onSubmit={submit} noValidate className="idea-form">
             <label htmlFor="idea">Game idea</label>
             <textarea ref={input} id="idea" value={idea} rows={2} required
@@ -62,7 +74,7 @@ export function Home() {
               <button className="button">Save game idea</button>
               <Link className="button outline" to="/explore">Explore games</Link>
             </div>
-            <p className="hint" id="idea-scope">Save a draft without registering. Game generation is planned for the full service.</p>
+            <p className="hint" id="idea-scope">Drafts stay in this tab. Game generation is planned.</p>
             <div role="status">{status && <p className="notice">{status}</p>}</div>
             {hasDraft && <button type="button" className="text-button" onClick={() => {
               const cleared = writeDraft('game-idea', '')
@@ -73,9 +85,19 @@ export function Home() {
           </form>
         </div>
         <figure className="hero-art">
-          <div className="frame-bar"><span className="window-mark" aria-hidden="true">▪ ▪ ▪</span><span>Concept preview</span></div>
-          <Scene name="portal" alt="Pixel-art explorer approaching a moonlit stone portal in a forest" eager />
-          <figcaption><img src={art('gem')} alt="" width="20" height="20" /> Mosslight Ruins <Link to="/games/mosslight-ruins">View game</Link></figcaption>
+          <div className="hero-stage" key={current.id}>
+            <MotionScene name={current.id === 'mosslight-ruins' ? 'portal' : current.id} alt={current.alt} eager />
+          </div>
+          <figcaption>
+            <div className="preview-switcher" aria-label="Featured previews" role="group">
+              {previews.map((preview, index) => <button type="button" key={preview.id} aria-pressed={index === active}
+                onClick={() => setActive(index)}>{preview.title} <span>{preview.format}</span></button>)}
+            </div>
+            <div className="preview-actions">
+              <Link to={`/games/${current.id}`}>View {current.title}</Link>
+              <MotionToggle />
+            </div>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -91,7 +113,7 @@ export function Home() {
     <section className="container section featured" aria-labelledby="featured-title">
       <div className="section-heading"><div><h2 id="featured-title">From the gallery</h2><p>Explore sample games and find a concept to remix.</p></div>
         <Link className="button outline" to="/explore">View all games</Link></div>
-      <GameGrid games={publicGames.slice(0, 3)} />
+      <GameGrid games={featured} />
     </section>
   </>
 }

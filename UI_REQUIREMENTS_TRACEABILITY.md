@@ -56,7 +56,7 @@ The four screens are Home, Registration, Game Gallery and Published Game Details
 
 - FR-52 and Phase 3 process 4.0 govern the searchable catalog. The brief’s starter-template suggestion applies to the distinct Creator flow in FR-45 and process 3.0. Related items and the primary details action therefore refer to published-game examples and remixing.
 - The guest draft remains on Home after submission. The brief’s provisional registration redirect is unsuitable here because FR-05 allows one free generation as a Guest. A remix requires a Creator and can lead to demo registration.
-- Example game records represent public listings. They use fictional creators, explicit sample popularity bands and fixed example dates. They contain static artwork and skip real engagement metrics.
+- Example game records represent public listings. They use fictional creators, explicit sample popularity bands and fixed example dates. They contain original preview artwork and omit real engagement metrics.
 - The age split is a prototype decision. FR-08 names the field and intended safeguards without giving allowed values or a jurisdiction-specific consent threshold. The notice describes the intended defaults without asserting a live account policy.
 - Phase 4’s wording says a Guest becomes a Creator after verification. Phase 1 FR-02 specifies verification before publishing. The demo never grants account privileges or represents verification as complete.
 - No second dictionary, D1/D4 schema, revision history, runtime integration or existing application was found. The coursework filenames refer to local copies. Original course PDFs, Office files and the asset ZIPs are excluded from the public repository because the coursework contains student identifiers and the app uses only selected assets.
@@ -72,3 +72,10 @@ The four screens are Home, Registration, Game Gallery and Published Game Details
 - **Build.** Five Node tests passed. TypeScript and the Vite production build passed. Vite emitted two bundler warnings about React Router's module directives. The served build passed browser checks. The project has no separate lint command.
 - **Contrast.** Sampled text, primary button, focus and error pairs measured 8.99:1 or more. The default input boundary measured 4.12:1 against its field background.
 - **Publication.** GitHub Pages built from the root of `gh-pages` with HTTPS enforced. The full Edge browser suite passed again on the [published site](https://suladzhan.github.io/ai-instant-game-buider-ui-mis-321/), including direct detail links and assets under the project URL. [GitHub deployment run](https://github.com/suladzhan/ai-instant-game-buider-ui-mis-321/actions/runs/47014147656).
+
+## Gamebrew update
+
+- The prototype is branded Gamebrew. The homepage shows a frameless preview with a 2D/3D selector. Eight listings have authored moving previews. Dune Dash, Cloudroot Peak and The Lantern Below add opt-in 3D scenes with keyboard and touch-operable controls.
+- Video starts only in view and defaults to still images under reduced motion. The shared preview control pauses video and live scene motion. The original soundtrack is opt-in and follows navigation.
+- The prototype still represents sample games. Interactive 3D demonstrates steering and camera controls. Full gameplay, generation, accounts and publication are outside the prototype.
+- Production checks covered all eight video previews, three opt-in WebGL scenes, their controls, shared motion pause, reduced motion and opt-in music. The previous form, search and route suite passed again at five sizes. Vite completed with its existing React Router directive warnings and a size warning for the separately loaded 3D chunk.

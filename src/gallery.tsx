@@ -1,8 +1,30 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { formatDate, gameTypes, getGame, getResults, popularityLevels, publicGames, publishedYears, readGallery } from './catalog.ts'
 import { writeDraft } from './forms.ts'
-import { art, Breadcrumbs, GameGrid, NotFound, PageTitle, Scene } from './ui.tsx'
+import { MotionScene, MotionToggle } from './preview.tsx'
+import type { WorldId } from './world.ts'
+
+const LiveWorld = lazy(() => import('./live-world.tsx'))
+const worlds = new Set<string>(['dune-dash', 'cloudroot-peak', 'lantern-below'])
+
+function GamePreview({ id, title }: { id: string; title: string }) {
+  const [live, setLive] = useState(false)
+  return <figure className="detail-art">
+    {live
+      ? <Suspense fallback={<MotionScene name={id} alt={`Preview of ${title}`} eager />}><LiveWorld id={id as WorldId} /></Suspense>
+      : <MotionScene name={id} alt={`Preview of ${title}`} eager />}
+    <figcaption className="preview-actions">
+      {worlds.has(id)
+        ? <button type="button" className="button outline small" onClick={() => setLive(!live)}>
+            {live ? 'Back to preview' : 'Explore in 3D'}
+          </button>
+        : <span>Game preview</span>}
+      <MotionToggle />
+    </figcaption>
+  </figure>
+}
+import { art, Breadcrumbs, GameGrid, NotFound, PageTitle } from './ui.tsx'
 
 const groups = [
   { key: 'type', title: 'Game type', options: gameTypes },
@@ -74,6 +96,7 @@ export function Explore() {
         </div>
         <div className="result-meta">
           <p role="status">{results.length} {results.length === 1 ? 'game' : 'games'} found</p>
+          <MotionToggle />
           {active.length > 0 && <div className="chips" aria-label="Active filters">
             {active.map(({ key, value, title }) => <button type="button" className="chip" key={`${key}-${value}`}
               aria-label={`Remove ${title.toLowerCase()} filter: ${value}`} onClick={() => filter(key, value, false)}>
@@ -111,11 +134,7 @@ export function GameDetails() {
     <PageTitle title={game.title} />
     <Breadcrumbs><li><Link to={backTo}>Game Gallery</Link></li><li aria-current="page">{game.title}</li></Breadcrumbs>
     <div className="details-grid">
-      <figure className="detail-art">
-        <div className="frame-bar"><span aria-hidden="true" className="window-mark">▪ ▪ ▪</span><span>Concept preview</span></div>
-        <Scene name={game.id} alt={`Illustrated concept cover for ${game.title}`} eager />
-        <figcaption>Static illustration for a sample published game.</figcaption>
-      </figure>
+      <GamePreview key={game.id} id={game.id} title={game.title} />
       <section className="detail-panel">
         <div className="tags"><span className="tag">{game.type}</span>{game.tags.map(tag => <span className="tag secondary" key={tag}>{tag}</span>)}</div>
         <h1>{game.title}</h1>

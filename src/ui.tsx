@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import type { PublishedGame } from './catalog.ts'
+import { MotionScene, MusicToggle } from './preview.tsx'
 
 export const art = (name: string) => `${import.meta.env.BASE_URL}art/${name}.png`
 
@@ -10,8 +11,8 @@ export function Scene({ name, alt, eager = false }: { name: string; alt: string;
 
 function Brand() {
   return <Link className="brand" to="/">
-    <span className="brand-icon"><img src={art('gem')} width="24" height="24" alt="" /></span>
-    <span>AI Instant<span className="brand-sub">Game Builder</span></span>
+    <img src={art('potion')} width="32" height="32" alt="" />
+    <span>Gamebrew</span>
   </Link>
 }
 
@@ -36,6 +37,7 @@ export function Layout() {
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/explore" className={({ isActive }) => isActive || pathname.startsWith('/games/') ? 'active' : ''}>Game Gallery</NavLink>
           <NavLink to="/register" className="button small outline">Register</NavLink>
+          <MusicToggle />
         </nav>
       </div>
     </header>
@@ -52,7 +54,7 @@ export function Layout() {
 
 export function GameGrid({ games, gallerySearch }: { games: PublishedGame[]; gallerySearch?: string }) {
   return <div className="game-grid">{games.map(game => <article className="game-card" key={game.id}>
-    <Scene name={game.id} alt="" />
+    <MotionScene name={game.id} alt="" />
     <div className="game-card-body">
       <span className="tag">{game.type}</span>
       <h3><Link to={`/games/${game.id}`} state={{ gallerySearch }}>{game.title}</Link></h3>
@@ -68,7 +70,7 @@ export function Breadcrumbs({ children }: { children: ReactNode }) {
 
 export function PageTitle({ title }: { title: string }) {
   useEffect(() => {
-    document.title = title === 'Home' ? 'AI Instant Game Builder' : `${title} | AI Instant Game Builder`
+    document.title = title === 'Home' ? 'Gamebrew' : `${title} | Gamebrew`
   }, [title])
   return null
 }

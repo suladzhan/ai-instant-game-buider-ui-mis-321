@@ -1,0 +1,91 @@
+.brand { font-size: 1.12rem; letter-spacing: -.035em; gap: 8px; }
+.brand img { flex: 0 0 32px; }
+.hero {
+  background: #151b16;
+  background-image: none;
+  border-bottom-color: #273329;
+}
+.hero h1 { margin-top: 0; }
+.hero-grid { gap: clamp(24px, 4.2vw, 64px); }
+.hero-art, .detail-art { min-width: 0; border: 0; background: transparent; box-shadow: none; }
+.hero-stage { isolation: isolate; background: #202922; }
+.motion-scene { position: relative; overflow: hidden; }
+.motion-scene .scene { background: #202922; }
+.motion-scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.hero-stage .scene { aspect-ratio: 16/10; }
+.hero-art figcaption, .detail-art figcaption {
+  color: var(--muted);
+  border: 0;
+  display: grid;
+  gap: 8px;
+  padding: 10px 0 0;
+}
+.hero-art figcaption a { margin: 0; }
+.preview-switcher { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.preview-switcher button, .music-toggle, .preview-toggle {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .875rem;
+}
+.preview-switcher button {
+  border-bottom: 2px solid transparent;
+  font-weight: 650;
+}
+.preview-switcher button[aria-pressed=true] {
+  border-bottom-color: var(--gold);
+  color: var(--gold);
+}
+.preview-switcher button span {
+  color: var(--muted);
+  font-size: .72rem;
+  letter-spacing: .04em;
+}
+.preview-actions, .detail-art .preview-actions {
+  min-height: 44px;
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.preview-actions a { font-size: .875rem; }
+.preview-toggle:hover, .music-toggle:hover, .music-toggle[aria-pressed=true], .preview-switcher button:hover { color: var(--gold); }
+.music-toggle span { font-size: 1.17rem; line-height: 1; color: var(--green); }
+.music-toggle[aria-pressed=true] span { color: var(--gold); }
+.pause-icon { display: block; width: 9px; height: 11px; border-inline: 2px solid currentColor; margin-inline: 2px; }
+.play-icon { display: block; border: 6px solid transparent; border-left: 8px solid currentColor; border-right: 0; margin-inline: 2px 3px; }
+.result-meta .chips { flex-basis: 100%; }
+.world-canvas { aspect-ratio: 16/9; background: #1d2d32; }
+.world-canvas canvas { width: 100%; height: 100%; display: block; }
+.world-controls { display: flex; gap: 10px; padding-top: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage { animation: settle-preview 220ms cubic-bezier(.22,.65,.3,1) both; }
+  .button { transition: background-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease; }
+  .game-card { transition: border-color 170ms ease, transform 170ms cubic-bezier(.22,.65,.3,1); }
+  .game-card:focus-within { transform: translateY(-2px); }
+  @media (hover: hover) and (pointer: fine) {
+    .game-card:hover { transform: translateY(-2px); }
+  }
+}
+@keyframes settle-preview { from { opacity: .72; } to { opacity: 1; } }
+@media (max-width: 780px) {
+  .hero-stage .scene { aspect-ratio: 16/10; }
+}
+@media (max-width: 520px) {
+  .brand { font-size: 1.03rem; }
+  .hero-art figcaption { padding-top: 6px; gap: 4px; }
+  .preview-switcher { gap: 0 11px; }
+  .preview-switcher button { font-size: .79rem; }
+  .preview-switcher button span { font-size: .66rem; }
+  .hero-stage .scene { aspect-ratio: 16/10; }
+  .header-inner nav { gap: 4px; }
+  .music-toggle { font-size: .82rem; }
+  .header-inner nav > a { font-size: .84rem; }
+  .header-inner .button.small { padding-inline: 9px; }
+}
