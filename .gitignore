@@ -1,0 +1,9 @@
+.work/
+node_modules/
+dist/
+*.local
+/System Analysis and Design Phases (IMPORTANT)/
+/Rules of UI/
+/assets/
+/goal.txt
+/DESIGN_BRIEF.md

@@ -1,0 +1,84 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import type { PublishedGame } from './catalog.ts'
+
+export const art = (name: string) => `${import.meta.env.BASE_URL}art/${name}.png`
+
+export function Scene({ name, alt, eager = false }: { name: string; alt: string; eager?: boolean }) {
+  return <img src={art(name)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className="scene" />
+}
+
+function Brand() {
+  return <Link className="brand" to="/">
+    <span className="brand-icon"><img src={art('gem')} width="24" height="24" alt="" /></span>
+    <span>AI Instant<span className="brand-sub">Game Builder</span></span>
+  </Link>
+}
+
+export function Layout() {
+  const { pathname } = useLocation()
+  const lastPath = useRef(pathname)
+  const main = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (lastPath.current === pathname) return
+    lastPath.current = pathname
+    window.scrollTo(0, 0)
+    main.current?.focus({ preventScroll: true })
+  }, [pathname])
+
+  return <>
+    <button className="skip-link" onClick={() => { main.current?.focus(); main.current?.scrollIntoView() }}>Skip to content</button>
+    <header className="site-header">
+      <div className="container header-inner">
+        <Brand />
+        <nav aria-label="Main">
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/explore" className={({ isActive }) => isActive || pathname.startsWith('/games/') ? 'active' : ''}>Game Gallery</NavLink>
+          <NavLink to="/register" className="button small outline">Register</NavLink>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" tabIndex={-1} ref={main}><Outlet /></main>
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <Brand />
+        <p>MIS321 interface prototype</p>
+        <Link to="/explore">Game Gallery</Link>
+      </div>
+    </footer>
+  </>
+}
+
+export function GameGrid({ games, gallerySearch }: { games: PublishedGame[]; gallerySearch?: string }) {
+  return <div className="game-grid">{games.map(game => <article className="game-card" key={game.id}>
+    <Scene name={game.id} alt="" />
+    <div className="game-card-body">
+      <span className="tag">{game.type}</span>
+      <h3><Link to={`/games/${game.id}`} state={{ gallerySearch }}>{game.title}</Link></h3>
+      <p>{game.description}</p>
+      <span className="byline">By {game.creator}</span>
+    </div>
+  </article>)}</div>
+}
+
+export function Breadcrumbs({ children }: { children: ReactNode }) {
+  return <nav className="breadcrumbs" aria-label="Breadcrumb"><ol><li><Link to="/">Home</Link></li>{children}</ol></nav>
+}
+
+export function PageTitle({ title }: { title: string }) {
+  useEffect(() => {
+    document.title = title === 'Home' ? 'AI Instant Game Builder' : `${title} | AI Instant Game Builder`
+  }, [title])
+  return null
+}
+
+export function NotFound({ game = false }: { game?: boolean }) {
+  return <section className="container page empty">
+    <PageTitle title={game ? 'Game not found' : 'Page not found'} />
+    <img src={art('astronaut')} alt="" width="64" height="64" />
+    <h1>{game ? 'Game not found' : 'Page not found'}</h1>
+    <p>{game ? 'This game is unavailable in the public gallery.' : 'This address does not match a page in the prototype.'}</p>
+    <Link className="button" to="/explore">Browse the game gallery</Link>
+  </section>
+}
