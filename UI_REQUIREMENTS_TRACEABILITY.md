@@ -79,3 +79,11 @@ The four screens are Home, Registration, Game Gallery and Published Game Details
 - Video starts only in view and defaults to still images under reduced motion. The shared preview control pauses video and live scene motion. The original soundtrack is opt-in and follows navigation.
 - The prototype still represents sample games. Interactive 3D demonstrates steering and camera controls. Full gameplay, generation, accounts and publication are outside the prototype.
 - Production checks covered all eight video previews, three opt-in WebGL scenes, their controls, shared motion pause, reduced motion and opt-in music. The previous form, search and route suite passed again at five sizes. Vite completed with its existing React Router directive warnings and a size warning for the separately loaded 3D chunk.
+
+## Playable demo update
+
+- The footer lists the project team and student numbers from the Phase 4 cover sheet. The earlier source files stay in the local coursework folder.
+- The UI uses softer surfaces, rounded clips and a brief blurred page transition. A same-page search update remains immediate. Reduced-motion preferences disable page motion and default the preview videos to stills.
+- The game catalog now includes Pulse Range as a first-person sci-fi target game. Cloudroot Peak, Dune Dash and Emberline Run have playable demos. The scope extension adds local examples and keeps the planned game-generation service separate.
+- All four Cloudroot gaps, five pickups and the summit gate were exercised in simulation. Tests check one-time pickups, checkpoints, clear lanes, actual barrier hits and the finish routes in both runners. Browser checks exercise rendered assets from the pinned Kenney source, one Cloudroot pickup, steering, collisions, restarts, all five Pulse Range hits and touch layouts.
+- The soundtrack uses sustained synth tones with no percussion and is opt-in. The asset credits list the asset origins and licenses.

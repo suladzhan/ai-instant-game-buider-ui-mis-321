@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
+import { Link, NavLink } from './navigation.tsx'
 import type { PublishedGame } from './catalog.ts'
 import { MotionScene, MusicToggle } from './preview.tsx'
 
@@ -16,9 +17,17 @@ function Brand() {
   </Link>
 }
 
+const team = [
+  ['Suleiman Dzhankhuvatov', '2024502234'],
+  ['Furkan Kaan Ünal', '2024502225'],
+  ['Selim Fahri Yücesan', '2024502240'],
+  ['Ahmet Burak Özgenç', '2026502006'],
+]
+
 export function Layout() {
   const { pathname } = useLocation()
   const lastPath = useRef(pathname)
+  const navigationType = useNavigationType()
   const main = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -41,13 +50,19 @@ export function Layout() {
         </nav>
       </div>
     </header>
-    <main id="main-content" tabIndex={-1} ref={main}><Outlet /></main>
+    <main id="main-content" tabIndex={-1} ref={main}>
+      <div key={pathname} className={lastPath.current !== pathname && navigationType === 'POP' ? 'reel-fallback' : undefined}><Outlet /></div>
+    </main>
     <footer className="site-footer">
       <div className="container footer-inner">
         <Brand />
         <p>MIS321 interface prototype</p>
         <Link to="/explore">Game Gallery</Link>
       </div>
+      <section className="container team-credits" aria-labelledby="team-title">
+        <h2 id="team-title">Project team</h2>
+        <ul>{team.map(([name, number]) => <li key={number}><span>{name}</span><small>{number}</small></li>)}</ul>
+      </section>
     </footer>
   </>
 }

@@ -59,7 +59,7 @@ export function MusicToggle() {
       track.pause()
       return
     }
-    track.volume = .44
+    track.volume = .31
     setUnavailable(false)
     try {
       await track.play()
@@ -69,7 +69,7 @@ export function MusicToggle() {
   }
 
   return <div className="music-control">
-    <audio ref={audio} src={`${base}media/moonlit-workbench.mp3`} preload="none" loop
+    <audio ref={audio} src={`${base}media/moonlit-workbench.mp3?v=3`} preload="none" loop
       onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
       onError={() => { setPlaying(false); setUnavailable(true) }} />
     <button type="button" className="music-toggle" onClick={toggle} aria-pressed={playing} title="Moonlit Workbench">

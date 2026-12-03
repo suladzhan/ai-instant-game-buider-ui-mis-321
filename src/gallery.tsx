@@ -1,26 +1,27 @@
 import { lazy, Suspense, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useLocation, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useReelNavigate } from './navigation.tsx'
 import { formatDate, gameTypes, getGame, getResults, popularityLevels, publicGames, publishedYears, readGallery } from './catalog.ts'
 import { writeDraft } from './forms.ts'
 import { MotionScene, MotionToggle } from './preview.tsx'
-import type { WorldId } from './world.ts'
+import type { ArcadeId } from './live-world.tsx'
 
 const LiveWorld = lazy(() => import('./live-world.tsx'))
-const worlds = new Set<string>(['dune-dash', 'cloudroot-peak', 'lantern-below'])
+const worlds = new Set<string>(['dune-dash', 'cloudroot-peak', 'lantern-below', 'emberline-run', 'pulse-range'])
 
 function GamePreview({ id, title }: { id: string; title: string }) {
   const [live, setLive] = useState(false)
   return <figure className="detail-art">
     {live
-      ? <Suspense fallback={<MotionScene name={id} alt={`Preview of ${title}`} eager />}><LiveWorld id={id as WorldId} /></Suspense>
+      ? <Suspense fallback={<MotionScene name={id} alt={`Preview of ${title}`} eager />}><LiveWorld id={id as ArcadeId} /></Suspense>
       : <MotionScene name={id} alt={`Preview of ${title}`} eager />}
     <figcaption className="preview-actions">
       {worlds.has(id)
         ? <button type="button" className="button outline small" onClick={() => setLive(!live)}>
-            {live ? 'Back to preview' : 'Explore in 3D'}
+            {live ? 'Back to preview' : id === 'lantern-below' ? 'Explore in 3D' : 'Play demo'}
           </button>
         : <span>Game preview</span>}
-      <MotionToggle />
+      {(!live || id === 'lantern-below') && <MotionToggle />}
     </figcaption>
   </figure>
 }
@@ -115,7 +116,7 @@ export function Explore() {
 
 export function GameDetails() {
   const game = getGame(useParams().id)
-  const navigate = useNavigate()
+  const navigate = useReelNavigate()
   const { state } = useLocation()
   if (!game) return <NotFound game />
   const gallerySearch = typeof state?.gallerySearch === 'string' ? state.gallerySearch : ''
@@ -150,7 +151,7 @@ export function GameDetails() {
     </div>
     <div className="details-notes">
       <section><h2>Game objective</h2><p>{game.objective}</p></section>
-      <section><h2>Planned mechanics</h2><ul>{game.mechanics.map(item => <li key={item}>{item}</li>)}</ul></section>
+      <section><h2>{worlds.has(game.id) && game.id !== 'lantern-below' ? 'Game mechanics' : 'Planned mechanics'}</h2><ul>{game.mechanics.map(item => <li key={item}>{item}</li>)}</ul></section>
       <section><h2>Remix idea</h2><p>{game.remixIdea}</p></section>
     </div>
     <section className="section related" aria-labelledby="related-title">

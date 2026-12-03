@@ -10,6 +10,7 @@ import { Explore, GameDetails } from './gallery.tsx'
 import { MotionProvider } from './preview.tsx'
 import './styles.css'
 import './gamebrew.css'
+import './studio.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

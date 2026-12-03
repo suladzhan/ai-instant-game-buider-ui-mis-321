@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from './navigation.tsx'
 import { getGame } from './catalog.ts'
 import { maxIdea, readDraft, validateIdea, writeDraft } from './forms.ts'
 import { art, GameGrid, PageTitle } from './ui.tsx'
@@ -9,9 +9,9 @@ const example = 'A forest platformer where a tiny explorer collects sun coins to
 const previews = [
   { id: 'mosslight-ruins', title: 'Mosslight Ruins', format: '2D', alt: 'Pixel explorer jumps toward a moonlit portal' },
   { id: 'dune-dash', title: 'Dune Dash', format: '3D', alt: 'A low-poly explorer crosses an obstacle course between sandstone cliffs' },
-  { id: 'cloudroot-peak', title: 'Cloudroot Peak', format: '3D', alt: 'An explorer jumps across floating islands above the clouds' },
+  { id: 'pulse-range', title: 'Pulse Range', format: '3D', alt: 'First-person view of moving drones in a luminous training hangar' },
 ] as const
-const featured = ['mosslight-ruins', 'cloudroot-peak', 'relay-overdrive'].flatMap(id => {
+const featured = ['cloudroot-peak', 'dune-dash', 'pulse-range'].flatMap(id => {
   const game = getGame(id)
   return game ? [game] : []
 })

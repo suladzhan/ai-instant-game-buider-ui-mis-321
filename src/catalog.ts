@@ -1,6 +1,6 @@
 export const gameTypes = [
   'Platformer', 'Endless Runner', 'Arcade / Shooter', 'Puzzle / Match-3',
-  'Quiz / Trivia', '3D Obstacle Run', '3D Platformer', '3D Exploration',
+  'Quiz / Trivia', '3D Obstacle Run', '3D Platformer', '3D Exploration', '3D First-Person Shooter',
 ] as const
 export const popularityLevels = ['High', 'Medium', 'Low'] as const
 export const publishedYears = ['2026', '2025'] as const
@@ -48,10 +48,10 @@ export const games: PublishedGame[] = [
   },
   {
     id: 'emberline-run', title: 'Emberline Run', creator: 'Fern Circuit',
-    description: 'Dash across abandoned rail bridges while the horizon glows and the track breaks apart.',
+    description: 'Sprint along an abandoned rail line at sunset, hopping barricades and collecting coins.',
     type: 'Endless Runner', tags: ['Pixel Art', 'Timing'], published: '2025-12-14', popularity: 'Medium', visibility: 'public',
-    objective: 'Beat your previous distance before the track gives way.',
-    mechanics: ['Jump over gaps and broken rails', 'Collect signal tokens', 'Adjust to faster scrolling'],
+    objective: 'Reach the other side of the rail line by jumping over the barricades.',
+    mechanics: ['Time your jumps over barricades', 'Collect coins above the track', 'Restart for another run'],
     remixIdea: 'Give the runner a glide and replace the rail bridges with rooftops.',
   },
   {
@@ -66,17 +66,17 @@ export const games: PublishedGame[] = [
     id: 'dune-dash', title: 'Dune Dash', creator: 'Sandbyte',
     description: 'Weave through sun-baked gates and time every jump in a short 3D obstacle course.',
     type: '3D Obstacle Run', tags: ['Low-Poly', 'Timing'], published: '2026-11-29', popularity: 'Medium', visibility: 'public',
-    objective: 'Reach the canyon gate while clearing every checkpoint.',
-    mechanics: ['Change lanes at speed', 'Jump over stone barriers', 'Use checkpoint gates'],
+    objective: 'Clear the canyon course and collect the coins along the way.',
+    mechanics: ['Change lanes at speed', 'Jump over stone barriers', 'Cross the finish gate'],
     remixIdea: 'Add moving bridges and place the course high above a canyon.',
   },
   {
     id: 'cloudroot-peak', title: 'Cloudroot Peak', creator: 'Studio Mica',
-    description: 'Climb a floating mountain on shifting platforms and recover the bells carried off by the wind.',
+    description: 'Climb a floating mountain on shifting platforms and bring five coins to the summit gate.',
     type: '3D Platformer', tags: ['Stylized 3D', 'Exploration'], published: '2025-11-09', popularity: 'High', visibility: 'public',
-    objective: 'Find three wind bells and return them to the summit.',
-    mechanics: ['Jump across suspended platforms', 'Rotate the camera to plan a route', 'Unlock a shortcut after each bell'],
-    remixIdea: 'Change the mountain to a lighthouse and replace the bells with lanterns.',
+    objective: 'Collect five coins and cross the gate on the summit island.',
+    mechanics: ['Jump across suspended platforms', 'Collect five coins', 'Return to your last island after a fall'],
+    remixIdea: 'Change the mountain to a lighthouse and replace the coins with lanterns.',
   },
   {
     id: 'lantern-below', title: 'The Lantern Below', creator: 'Sandbyte',
@@ -85,6 +85,14 @@ export const games: PublishedGame[] = [
     objective: 'Find the lantern keepers’ notes and reopen the city gate.',
     mechanics: ['Explore branching passages', 'Inspect markers and notes', 'Follow symbols to the exit'],
     remixIdea: 'Give the city a new mystery and let players decide which passages light up.',
+  },
+  {
+    id: 'pulse-range', title: 'Pulse Range', creator: 'Gamebrew',
+    description: 'Step into a neon training hangar and tag five moving drones with a light pulse.',
+    type: '3D First-Person Shooter', tags: ['Sci-fi', 'Aim'], published: '2026-11-27', popularity: 'Medium', visibility: 'public',
+    objective: 'Tag all five training drones in the hangar.',
+    mechanics: ['Aim from a first-person camera', 'Track the motion of the drones', 'Clear the range in any order'],
+    remixIdea: 'Build a timed round where the drones drift between lanes in alternating waves.',
   },
 ]
 

@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import { Link } from './navigation.tsx'
 import { getGame } from './catalog.ts'
 import { readDraft, validateRegistration, type Registration, type RegistrationErrors } from './forms.ts'
 import { art, Breadcrumbs, PageTitle, Scene } from './ui.tsx'
